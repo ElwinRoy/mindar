@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Porsche AR Viewer</title>
 
-    <!-- A-Frame + MindAR -->
+    <!-- A-Frame -->
     <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+    <!-- MindAR core + A-Frame integration (order matters!) -->
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.5/dist/mindar-image.prod.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.5/dist/mindar-image-aframe.prod.js"></script>
 
     <style>
@@ -58,11 +61,9 @@
         console.log("✅ A-Frame scene loaded");
         document.getElementById("loading").style.display = "none";
       });
-
       scene.addEventListener("arReady", () => {
         console.log("✅ MindAR is ready");
       });
-
       scene.addEventListener("arError", (err) => {
         console.error("❌ MindAR failed to start", err);
         alert("Camera access failed or MindAR could not start.");
