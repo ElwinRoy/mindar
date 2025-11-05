@@ -4,8 +4,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <style>
+      body { margin: 0; overflow: hidden; background: #000; color: white; text-align: center; }
+      #loadingText { position: absolute; top: 20px; width: 100%; font-size: 18px; z-index: 9999; }
+    </style>
   </head>
   <body>
+    <div id="loadingText">📷 Initializing camera... please wait</div>
+
     <a-scene
       mindar-image="imageTargetSrc: https://raw.githubusercontent.com/ElwinRoy/mindar/main/targets.mind; autoStart: true;"
       color-space="sRGB"
@@ -13,6 +19,7 @@
       vr-mode-ui="enabled: false"
       device-orientation-permission-ui="enabled: true"
       embedded
+      loading-screen="enabled: false"
     >
       <a-assets>
         <a-asset-item
@@ -33,5 +40,11 @@
         ></a-gltf-model>
       </a-entity>
     </a-scene>
+
+    <script>
+      document.querySelector("a-scene").addEventListener("loaded", () => {
+        document.getElementById("loadingText").innerText = "Point your camera at the marker 📄";
+      });
+    </script>
   </body>
 </html>
