@@ -5,21 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Porsche AR Viewer</title>
 
-    <!-- A-Frame and MindAR scripts -->
+    <!-- A-Frame + MindAR -->
     <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.5/dist/mindar-image-aframe.prod.js"></script>
 
     <style>
-      body {
-        margin: 0;
-        overflow: hidden;
-      }
+      body { margin: 0; overflow: hidden; }
       #loading {
         position: absolute;
-        top: 50%;
-        left: 50%;
+        top: 50%; left: 50%;
         transform: translate(-50%, -50%);
-        background: rgba(0, 0, 0, 0.7);
+        background: rgba(0,0,0,0.7);
         color: white;
         padding: 12px 24px;
         border-radius: 8px;
@@ -48,8 +44,8 @@
       <a-entity mindar-image-target="targetIndex: 0">
         <a-gltf-model
           src="#porscheModel"
-          rotation="0 180 0"
           position="0 0 0"
+          rotation="0 180 0"
           scale="0.4 0.4 0.4"
           animation="property: rotation; to: 0 540 0; loop: true; dur: 8000; easing: linear"
         ></a-gltf-model>
@@ -57,8 +53,19 @@
     </a-scene>
 
     <script>
-      document.querySelector("a-scene").addEventListener("loaded", () => {
+      const scene = document.querySelector("a-scene");
+      scene.addEventListener("loaded", () => {
+        console.log("✅ A-Frame scene loaded");
         document.getElementById("loading").style.display = "none";
+      });
+
+      scene.addEventListener("arReady", () => {
+        console.log("✅ MindAR is ready");
+      });
+
+      scene.addEventListener("arError", (err) => {
+        console.error("❌ MindAR failed to start", err);
+        alert("Camera access failed or MindAR could not start.");
       });
     </script>
   </body>
